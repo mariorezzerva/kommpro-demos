@@ -660,7 +660,7 @@ def home_body(base, standalone=True):
 <div class="fld">{ic("user")}<div><label>Travelers</label><div class="pax"><button type="button" data-p="-1" aria-label="Less"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12"/></svg></button><output id="f-pax">2</output><button type="button" data-p="1" aria-label="More"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6v12M6 12h12"/></svg></button></div></div></div>
 </div>
 <button class="btn btn-gold" type="submit">Check availability {ic("arrow")}</button>
-<div class="fnote">{ic("lock")} Free cancellation up to 24 h · Secure card payment</div>
+<div class="fnote">{ic("lock")} Free cancellation up to 48 h · Secure card payment</div>
 </form>
 </div>
 <div class="dots">{dots}</div>
@@ -800,7 +800,7 @@ var fab=document.getElementById('fab');if(fab&&'IntersectionObserver' in window)
 
 # ---------------------------------------------------------------- TOUR
 FAQ_BASE = [
- ("Can I cancel?", "Yes. Cancel up to 24 hours before the tour and you get your money back. Plans change, we get it."),
+ ("Can I cancel?", "Yes. Cancel up to 48 hours before the tour and you get your money back. Plans change, we get it."),
  ("Where do you pick us up?", "At your hotel or rental in La Fortuna and the Arenal area. After booking we confirm the exact time by WhatsApp."),
  ("How do I pay?", "By card, right here, through a secure checkout. Your spot is confirmed instantly and the receipt arrives by email."),
 ]

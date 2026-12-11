@@ -1,3 +1,12 @@
 # Redirecciones de kommpro.com (Cloudflare Pages)
-/precios  /precio/  301
-/precios/ /precio/  301
+# Dic 2026: el sitio pasó a un solo landing; las páginas por vertical se retiraron.
+/distribuidores   /   301
+/distribuidores/  /   301
+/outlet           /   301
+/outlet/          /   301
+/ferreterias      /   301
+/ferreterias/     /   301
+/precio           /#precio  301
+/precio/          /#precio  301
+/precios          /#precio  301
+/precios/         /#precio  301

@@ -175,15 +175,25 @@ h2{margin:12px 0 0;font-size:clamp(32px,3.8vw,50px);line-height:1.08;font-weight
 .whon{margin:22px auto 0;text-align:center;font-size:14.5px;color:rgba(255,255,255,.55)}
 
 /* precio + faq */
-.pq{display:grid;grid-template-columns:.9fr 1.1fr;gap:40px;align-items:start}
-.price{padding:32px 30px}
-.price .tt{font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--per)}
-.price h3{margin:14px 0 0;font-size:32px;font-weight:600;line-height:1.1}
-.price p{margin:12px 0 0;font-size:15.5px;line-height:1.6;color:rgba(255,255,255,.7)}
-.price ul{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:10px}
-.price li{display:flex;gap:10px;font-size:15px;color:rgba(255,255,255,.85)}
+.pq{display:grid;grid-template-columns:.8fr 1.2fr;gap:48px;align-items:start}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;align-items:stretch}
+.price{padding:30px 28px;display:flex;flex-direction:column}
+.price.hl{background:rgba(180,197,255,.1);border-color:rgba(180,197,255,.45);box-shadow:0 30px 70px rgba(143,166,255,.18),inset 0 1px 0 rgba(255,255,255,.14)}
+.price .tt{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--per)}
+.price .tt em{font-style:normal;letter-spacing:0;text-transform:none;font-size:11.5px;padding:3px 9px;border-radius:999px;background:var(--per);color:var(--ink)}
+.amt{margin-top:16px}
+.amt b{display:block;font-size:44px;font-weight:600;line-height:1}
+.amt span{display:block;margin-top:6px;font-size:13px;color:rgba(255,255,255,.55)}
+.price p{margin:14px 0 0;font-size:15px;line-height:1.6;color:rgba(255,255,255,.7)}
+.price ul{list-style:none;margin:20px 0 0;padding:20px 0 0;border-top:1px solid rgba(255,255,255,.1);display:grid;gap:10px}
+.price li{display:flex;gap:10px;font-size:14.5px;color:rgba(255,255,255,.85)}
 .price li svg{color:var(--per);margin-top:2px}
-.price .btn{margin-top:26px;width:100%}
+.price .btn{margin-top:auto;width:100%}
+.price ul{margin-bottom:26px}
+.pnote{margin-top:22px;display:flex;flex-wrap:wrap;gap:10px 26px;justify-content:center;font-size:14px;color:rgba(255,255,255,.62);text-align:left}
+.pnote span{display:flex;align-items:flex-start;gap:8px;max-width:520px}
+.pnote svg{color:var(--per);width:16px;height:16px;margin-top:2px}
+.faq summary:first-child{}
 .faq details{border-bottom:1px solid rgba(255,255,255,.1)}
 .faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 2px;font-size:17px;font-weight:600}
 .faq summary::-webkit-details-marker{display:none}
@@ -234,6 +244,7 @@ footer .kicon{width:44px;height:44px;flex:none}
 @media (max-width:1020px){
 .mods{grid-template-columns:1fr 1fr}.mod,.mod:nth-child(-n+2){grid-column:span 1}.mod:last-child{grid-column:span 2}
 .iag,.pq,.demo{grid-template-columns:1fr;gap:36px}
+.plans{grid-template-columns:1fr;max-width:520px;margin:0 auto}
 .rows{grid-template-columns:1fr 1fr}.rows .ai{grid-column:span 2}
 }
 @media (max-width:760px){
@@ -419,32 +430,72 @@ h1{font-size:34px}
 </section>
 
 <section class="sec" id="precio" aria-labelledby="t-pq">
-<div class="w pq">
+<div class="w">
+<div class="hd c rv"><p class="eye">Precio</p><h2 id="t-pq" class="bg">Pagás por usuario, cada mes.</h2><p class="sub">Sin comisión de KommPro por venta. Elegís el plan según lo que necesita tu negocio y sumás usuarios cuando crecés.</p></div>
+<div class="plans">
 <div class="gl price rv">
-<div class="tt">Precio</div>
-<h3 id="t-pq" class="bg">Pagás por usuario, cada mes.</h3>
-<p>Una mensualidad por cada persona que usa el sistema. Sin comisión de KommPro por cada venta y sin contratos eternos.</p>
+<div class="tt">Esencial</div>
+<div class="amt"><b class="bg">₡12 900</b><span>+ IVA por usuario al mes</span></div>
+<p>Para el comercio que arranca a vender en línea.</p>
 <ul>
-<li><svg class="i"><use href="#check"/></svg>Página web, tienda, inventario y factura</li>
-<li><svg class="i"><use href="#check"/></svg>Asistente con IA incluido</li>
-<li><svg class="i"><use href="#check"/></svg>Instalación y carga inicial con nosotros</li>
-<li><svg class="i"><use href="#check"/></svg>Soporte en Costa Rica</li>
+<li><svg class="i"><use href="#check"/></svg>Página web con tu dominio</li>
+<li><svg class="i"><use href="#check"/></svg>Tienda en línea</li>
+<li><svg class="i"><use href="#check"/></svg>Inventario</li>
+<li><svg class="i"><use href="#check"/></svg>Integración con factura electrónica</li>
+<li><svg class="i"><use href="#check"/></svg>Cobro con tarjeta</li>
 </ul>
-<a href="#demo" class="btn btn-m">Cotizá en la demo<svg class="i ar"><use href="#arrow"/></svg></a>
+<a href="#demo" class="btn btn-l">Pedí tu demo</a>
 </div>
-<div class="faq" id="preguntas">
-<p class="eye rv">Preguntas frecuentes</p>
-<details class="rv"><summary>¿Tengo que cambiar mi sistema de caja?</summary><p>No necesariamente. KommPro puede funcionar como tu sistema completo o conectarse con lo que ya usás para mantener una sola existencia. Lo revisamos en la demo.</p></details>
-<details class="rv"><summary>¿Cómo funciona la factura electrónica?</summary><p>KommPro se integra con Alegra. Cada venta genera su factura o tiquete electrónico, que se envía a Hacienda sin que tengas que digitar nada de nuevo.</p></details>
-<details class="rv"><summary>¿Cómo cobro con tarjeta?</summary><p>Los pagos con Visa, Mastercard y Amex se procesan por Onvo, en la tienda en línea y en links de pago que podés mandar por WhatsApp.</p></details>
-<details class="rv"><summary>¿Necesito tener página web antes?</summary><p>No. Si ya tenés dominio lo usamos, y si no, te ayudamos a sacarlo. La página y la tienda salen de KommPro.</p></details>
-<details class="rv"><summary>¿Lo puedo usar desde el celular?</summary><p>Sí. El panel funciona en la compu, la tablet y el celular, para que revisés ventas, inventario y pedidos desde donde estés.</p></details>
-<details class="rv"><summary>¿Cuánto cuesta?</summary><p>Se cobra por usuario al mes. El monto depende de cuántas personas lo usan y de lo que necesités conectar. Te damos el precio exacto en la demo.</p></details>
+<div class="gl price hl rv">
+<div class="tt">Pro <em>Más elegido</em></div>
+<div class="amt"><b class="bg">₡18 900</b><span>+ IVA por usuario al mes</span></div>
+<p>Para vender más con la ayuda de la IA.</p>
+<ul>
+<li><svg class="i"><use href="#check"/></svg>Todo lo de Esencial</li>
+<li><svg class="i"><use href="#check"/></svg>Asistente con IA en el panel</li>
+<li><svg class="i"><use href="#check"/></svg>Descripciones de productos con IA</li>
+<li><svg class="i"><use href="#check"/></svg>Cupones y ofertas</li>
+<li><svg class="i"><use href="#check"/></svg>Reportes de ventas</li>
+</ul>
+<a href="#demo" class="btn btn-m">Pedí tu demo<svg class="i ar"><use href="#arrow"/></svg></a>
+</div>
+<div class="gl price rv">
+<div class="tt">Empresa</div>
+<div class="amt"><b class="bg">₡26 900</b><span>+ IVA por usuario al mes</span></div>
+<p>Para operaciones con varias bodegas o sucursales.</p>
+<ul>
+<li><svg class="i"><use href="#check"/></svg>Todo lo de Pro</li>
+<li><svg class="i"><use href="#check"/></svg>WhatsApp con IA</li>
+<li><svg class="i"><use href="#check"/></svg>Varias bodegas y sucursales</li>
+<li><svg class="i"><use href="#check"/></svg>Integración con tu sistema de caja</li>
+<li><svg class="i"><use href="#check"/></svg>Soporte prioritario</li>
+</ul>
+<a href="#demo" class="btn btn-l">Pedí tu demo</a>
+</div>
+</div>
+<div class="pnote rv">
+<span><svg class="i"><use href="#box"/></svg>Instalación única de ₡39 900 + IVA: carga del catálogo, dominio y puesta en marcha</span>
+<span><svg class="i"><use href="#tag"/></svg>Pago anual con 2 meses gratis</span>
+<span><svg class="i"><use href="#file"/></svg>La cuenta de Alegra la contratás aparte, a tu medida. Nosotros hacemos la integración.</span>
 </div>
 </div>
 </section>
 
-<section class="sec alt" id="demo" aria-labelledby="t-demo">
+<section class="sec alt" id="preguntas" aria-labelledby="t-faq">
+<div class="w pq">
+<div class="rv"><p class="eye">Preguntas frecuentes</p><h2 id="t-faq" class="bg">Lo que todos preguntan antes de arrancar.</h2></div>
+<div class="faq">
+<details class="rv"><summary>¿Tengo que cambiar mi sistema de caja?</summary><p>No necesariamente. KommPro puede funcionar como tu sistema completo o conectarse con lo que ya usás para mantener una sola existencia. Lo revisamos en la demo.</p></details>
+<details class="rv"><summary>¿Cómo funciona la factura electrónica?</summary><p>KommPro se integra con Alegra. Vos contratás tu cuenta de Alegra según el volumen que facturás, y nosotros la conectamos. Desde ahí, cada venta genera su factura o tiquete electrónico sin digitar nada de nuevo.</p></details>
+<details class="rv"><summary>¿Cómo cobro con tarjeta?</summary><p>Los pagos con Visa, Mastercard y Amex se procesan por Onvo, en la tienda en línea y en links de pago que podés mandar por WhatsApp.</p></details>
+<details class="rv"><summary>¿Necesito tener página web antes?</summary><p>No. Si ya tenés dominio lo usamos, y si no, te ayudamos a sacarlo. La página y la tienda salen de KommPro.</p></details>
+<details class="rv"><summary>¿Lo puedo usar desde el celular?</summary><p>Sí. El panel funciona en la compu, la tablet y el celular, para que revisés ventas, inventario y pedidos desde donde estés.</p></details>
+<details class="rv"><summary>¿Cuánto cuesta?</summary><p>Desde ₡12 900 + IVA por usuario al mes, más una instalación única de ₡39 900 + IVA. Pagás solo por las personas que usan el sistema y no hay comisión de KommPro por venta. La cuenta de Alegra y la comisión de Onvo por transacción van aparte.</p></details>
+</div>
+</div>
+</section>
+
+<section class="sec" id="demo" aria-labelledby="t-demo">
 <div class="blob" style="width:600px;height:600px;left:30%;top:-120px;background:rgba(143,166,255,.14)"></div>
 <div class="w demo">
 <div class="rv">

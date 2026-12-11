@@ -160,8 +160,15 @@ h1 .l2{font-size:clamp(46px,5.6vw,78px);margin-top:.3em;line-height:1}
 .lila .feat h3{color:var(--ink)}
 .lila .feat p{color:rgba(20,26,54,.7)}
 .lila .ico{background:rgba(52,70,184,.1);border-color:rgba(52,70,184,.22);color:#3446B8}
-.lila .chat{background:linear-gradient(160deg,#141A36,#232B57);border-color:rgba(20,26,54,.6);color:#fff;box-shadow:0 40px 80px rgba(20,26,54,.35)}
-.lila .chat:hover{background:linear-gradient(160deg,#141A36,#232B57)}
+.lila .chat{background:#fff;border:1px solid rgba(255,255,255,.9);color:var(--ink);box-shadow:0 40px 80px rgba(52,70,184,.28);-webkit-backdrop-filter:none;backdrop-filter:none}
+.lila .chat:hover{background:#fff;border-color:#fff}
+.lila .chat .top{border-bottom-color:#E8EBF4}
+.lila .chat .top small{color:var(--mu)}
+.lila .m.c{background:#EEF1F8;color:var(--ink)}
+.lila .m.k{background:#E6EBFF;border-color:#CBD5FF;color:var(--ink)}
+.lila .m.k .pay{background:var(--ink);color:#fff}
+.lila .chat .foot{color:var(--mu)}
+.lila .chat .foot svg{color:#16A34A}
 .lila .who span{background:rgba(255,255,255,.4);border-color:rgba(255,255,255,.75);color:var(--ink)}
 .lila .who svg{color:#3446B8}
 .lila .mo{border-color:rgba(255,255,255,.6);box-shadow:0 24px 50px rgba(52,70,184,.22)}
@@ -194,10 +201,6 @@ h1 .l2{margin-top:.08em!important}
 .io .flow .lnk,.io .flow .track,.io .conv{opacity:0;transition:opacity .8s ease .7s}
 .io .flow.in .lnk,.io .flow.in .track,.io .flow.in~.conv{opacity:1}
 .flow.done .f{transition:transform .5s var(--ease),border-color .4s,box-shadow .4s!important}
-/* reflejo que sigue el cursor en el vidrio */
-.gl::before,h1 .f::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .35s;background:radial-gradient(360px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.14),transparent 45%)}
-.gl:hover::before,h1 .f:hover::before{opacity:1}
-.lila .gl::before{background:radial-gradient(360px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.6),transparent 45%)}
 /* mockup que se endereza con el scroll */
 .hero{perspective:1400px}
 .shot{transform-origin:50% 100%;will-change:transform}
@@ -708,7 +711,6 @@ var red=matchMedia('(prefers-reduced-motion: reduce)').matches,fine=matchMedia('
 var flow=document.querySelector('.flow');
 if(flow){if(document.body.classList.contains('io')){setTimeout(function(){flow.classList.add('in');setTimeout(function(){flow.classList.add('done')},1600)},150)}else flow.classList.add('in')}
 if(fine&&!red){
-document.querySelectorAll('.gl, h1 .f').forEach(function(el){el.addEventListener('pointermove',function(e){var r=el.getBoundingClientRect();el.style.setProperty('--mx',(e.clientX-r.left)+'px');el.style.setProperty('--my',(e.clientY-r.top)+'px')})});
 document.querySelectorAll('h1 .f').forEach(function(el){
 el.addEventListener('pointermove',function(e){var r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;el.style.transform='perspective(700px) rotateY('+(x*14)+'deg) rotateX('+(-y*14)+'deg) translateZ(8px)'});
 el.addEventListener('pointerleave',function(){el.style.transform=''})});

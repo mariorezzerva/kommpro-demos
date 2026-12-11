@@ -167,6 +167,41 @@ h1 .l2{font-size:clamp(46px,5.6vw,78px);margin-top:.3em;line-height:1}
 .lila .mo{border-color:rgba(255,255,255,.6);box-shadow:0 24px 50px rgba(52,70,184,.22)}
 .lila .gcap{color:#fff}
 
+
+/* flujo integrado del hero */
+.flow{position:relative;display:block;max-width:980px;margin:0 auto}
+.track{position:absolute;left:4%;right:4%;top:50%;height:2px;transform:translateY(-50%);background:linear-gradient(90deg,rgba(180,197,255,.1),rgba(180,197,255,.9),rgba(180,197,255,.1)) 0 0/40% 100% no-repeat,rgba(180,197,255,.18);animation:trk 2.4s linear infinite;border-radius:2px}
+@keyframes trk{from{background-position:-40% 0,0 0}to{background-position:140% 0,0 0}}
+h1 .four{position:relative;z-index:1;gap:34px!important}
+h1 .f{position:relative;transform-style:preserve-3d;transition:transform .5s var(--ease),border-color .4s,box-shadow .4s;animation:act 2.4s ease-in-out infinite;animation-delay:calc(var(--i)*.6s)}
+@keyframes act{0%,100%{border-color:rgba(255,255,255,.14);box-shadow:inset 0 1px 0 rgba(255,255,255,.1)}12%,22%{border-color:rgba(180,197,255,.75);box-shadow:0 0 0 1px rgba(180,197,255,.35),0 18px 50px rgba(143,166,255,.35),inset 0 1px 0 rgba(255,255,255,.2)}}
+h1 .f .fi{transition:transform .5s var(--ease);animation:ico 2.4s ease-in-out infinite;animation-delay:calc(var(--i)*.6s)}
+@keyframes ico{0%,100%{transform:none}15%{transform:translateY(-4px) scale(1.08)}}
+.lnk{position:absolute;z-index:2;top:50%;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#141A36;border:1px solid rgba(180,197,255,.5);color:var(--per);box-shadow:0 0 0 6px rgba(180,197,255,.08)}
+.lnk svg{width:15px;height:15px}
+.lnk::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:1px solid rgba(180,197,255,.5);animation:ring 2.4s ease-out infinite}
+.lnk.l1{left:25%}.lnk.l2k{left:50%}.lnk.l3{left:75%}
+.lnk.l1::after{animation-delay:.45s}.lnk.l2k::after{animation-delay:1.05s}.lnk.l3::after{animation-delay:1.65s}
+@keyframes ring{0%{transform:scale(.7);opacity:0}30%{opacity:1}100%{transform:scale(1.6);opacity:0}}
+.conv{display:block;width:100%;max-width:980px;height:70px;margin:6px auto -6px;overflow:visible}
+.conv path{fill:none;stroke:url(#cg);stroke-width:1.6;vector-effect:non-scaling-stroke;stroke-dasharray:5 7;animation:dash 1.2s linear infinite}
+.conv circle{fill:#DCE3FF;filter:drop-shadow(0 0 5px #B4C5FF)}
+@keyframes dash{to{stroke-dashoffset:-24}}
+h1 .l2{margin-top:.08em!important}
+/* entrada del hero */
+.io .flow .f{opacity:0;transform:translateY(26px) scale(.96);filter:blur(6px)}
+.io .flow.in .f{opacity:1;transform:none;filter:none;transition:opacity .9s var(--ease) calc(var(--i)*.12s),transform .9s var(--ease) calc(var(--i)*.12s),filter .9s var(--ease) calc(var(--i)*.12s)}
+.io .flow .lnk,.io .flow .track,.io .conv{opacity:0;transition:opacity .8s ease .7s}
+.io .flow.in .lnk,.io .flow.in .track,.io .flow.in~.conv{opacity:1}
+.flow.done .f{transition:transform .5s var(--ease),border-color .4s,box-shadow .4s!important}
+/* reflejo que sigue el cursor en el vidrio */
+.gl::before,h1 .f::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .35s;background:radial-gradient(360px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.14),transparent 45%)}
+.gl:hover::before,h1 .f:hover::before{opacity:1}
+.lila .gl::before{background:radial-gradient(360px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.6),transparent 45%)}
+/* mockup que se endereza con el scroll */
+.hero{perspective:1400px}
+.shot{transform-origin:50% 100%;will-change:transform}
+
 /* cinta */
 .cinta{position:relative;background:var(--ink);border-top:1px solid rgba(255,255,255,.07);border-bottom:1px solid rgba(255,255,255,.07);overflow:hidden;padding:15px 0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
 .cinta .t{display:flex;width:max-content;animation:cinta 46s linear infinite}
@@ -313,7 +348,7 @@ nav,.hr .login{display:none}
 header .w{height:64px}
 .logo{font-size:24px}.hk{width:32px;height:32px;border-radius:8px}.brandh{gap:9px}.kbg{width:360px;height:360px;right:-150px;top:-20px}
 .hero{padding:52px 0 0}
-h1 .four{grid-template-columns:1fr 1fr;gap:8px}h1 .f{flex-direction:row;justify-content:flex-start;gap:10px;padding:12px;font-size:15px;text-align:left;border-radius:14px}h1 .fi{width:38px;height:38px;border-radius:11px;flex:none}h1 .fi svg{width:19px;height:19px}h1 .l2{font-size:46px}
+h1 .four{grid-template-columns:1fr 1fr;gap:8px!important}.track,.lnk{display:none}.conv{height:40px}h1 .f{flex-direction:row;justify-content:flex-start;gap:10px;padding:12px;font-size:15px;text-align:left;border-radius:14px}h1 .fi{width:38px;height:38px;border-radius:11px;flex:none}h1 .fi svg{width:19px;height:19px}h1 .l2{font-size:46px}
 .shot .win{margin-right:0}.phone{right:2px;width:232px;height:452px;transform:scale(.62);transform-origin:bottom right}.app{min-height:0}.rows .box:first-child{display:none}.kpis{grid-template-columns:1fr 1fr}
 .mos{grid-template-columns:1fr;}.mo{height:200px}
 .lead{font-size:16.5px}
@@ -356,6 +391,7 @@ h1 .four{grid-template-columns:1fr 1fr;gap:8px}h1 .f{flex-direction:row;justify-
 <symbol id="phone" viewBox="0 0 24 24"><rect width="14" height="20" x="5" y="2" rx="2"/><path d="M12 18h.01"/></symbol>
 <symbol id="fb" viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></symbol>
 <symbol id="search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+<symbol id="link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></symbol>
 <symbol id="kk" viewBox="0 0 100 100"><path stroke-linecap="round" d="M30 24V76"/><path d="M60 43L70 33Q76 27 71 21Q66 16 60 22L32 50L60 78Q66 84 71 79Q76 73 70 67L60 57"/></symbol>
 </svg>
 
@@ -372,12 +408,22 @@ h1 .four{grid-template-columns:1fr 1fr;gap:8px}h1 .f{flex-direction:row;justify-
 <svg class="kbg" viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="9" stroke-linejoin="round"><use href="#kk"/></g></svg>
 <div class="w">
 <a href="#ia" class="pill rv"><b>Nuevo</b><span>Asistente con IA dentro de tu panel</span></a>
-<h1 id="t-hero" class="bg rv"><span class="four">
-<span class="f"><span class="fi"><svg class="i"><use href="#globe"/></svg></span>Página web</span>
-<span class="f"><span class="fi"><svg class="i"><use href="#store"/></svg></span>Tienda en línea</span>
-<span class="f"><span class="fi"><svg class="i"><use href="#box"/></svg></span>Inventario</span>
-<span class="f"><span class="fi"><svg class="i"><use href="#file"/></svg></span>Factura electrónica</span>
-</span><span class="l2 grad">Todo en uno.</span></h1>
+<h1 id="t-hero" class="bg"><span class="flow"><span class="track" aria-hidden="true"></span><span class="four">
+<span class="f" style="--i:0"><span class="fi"><svg class="i"><use href="#globe"/></svg></span>Página web</span>
+<span class="f" style="--i:1"><span class="fi"><svg class="i"><use href="#store"/></svg></span>Tienda en línea</span>
+<span class="f" style="--i:2"><span class="fi"><svg class="i"><use href="#box"/></svg></span>Inventario</span>
+<span class="f" style="--i:3"><span class="fi"><svg class="i"><use href="#file"/></svg></span>Factura electrónica</span>
+</span>
+<span class="lnk l1" aria-hidden="true"><svg class="i"><use href="#link"/></svg></span><span class="lnk l2k" aria-hidden="true"><svg class="i"><use href="#link"/></svg></span><span class="lnk l3" aria-hidden="true"><svg class="i"><use href="#link"/></svg></span>
+</span>
+<svg class="conv" viewBox="0 0 1000 90" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="cg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B4C5FF" stop-opacity=".15"/><stop offset="1" stop-color="#B4C5FF" stop-opacity=".9"/></linearGradient></defs>
+<path id="c1" d="M125 0 C125 55 500 35 500 90"/><path id="c2" d="M375 0 C375 50 500 45 500 90"/><path id="c3" d="M625 0 C625 50 500 45 500 90"/><path id="c4" d="M875 0 C875 55 500 35 500 90"/>
+<circle r="3.5"><animateMotion dur="2.4s" repeatCount="indefinite" begin="0s"><mpath href="#c1"/></animateMotion></circle>
+<circle r="3.5"><animateMotion dur="2.4s" repeatCount="indefinite" begin=".6s"><mpath href="#c2"/></animateMotion></circle>
+<circle r="3.5"><animateMotion dur="2.4s" repeatCount="indefinite" begin="1.2s"><mpath href="#c3"/></animateMotion></circle>
+<circle r="3.5"><animateMotion dur="2.4s" repeatCount="indefinite" begin="1.8s"><mpath href="#c4"/></animateMotion></circle>
+</svg>
+<span class="l2 grad">Todo en uno.</span></h1>
 <p class="lead rv">Lo que vendés en el mostrador, en la web y por WhatsApp sale del mismo inventario, se cobra con tarjeta y se factura solo. Un panel, en la compu o en el celular.</p>
 <div class="ctas rv"><a href="#demo" class="btn btn-m">Pedí tu demo<svg class="i ar"><use href="#arrow"/></svg></a><a href="#modulos" class="btn btn-l">Ver qué incluye</a></div>
 <p class="note rv"><span><svg class="i"><use href="#check"/></svg>Sin comisión de KommPro por venta</span><span><svg class="i"><use href="#file"/></svg>Factura electrónica con Alegra</span><span><svg class="i"><use href="#card"/></svg>Cobro con tarjeta por Onvo</span></p>
@@ -633,6 +679,20 @@ msg.style.color='';msg.textContent='Se abrió tu correo con los datos listos. So
 if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){document.body.classList.add('io');
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var el=e.target,i=[].indexOf.call(el.parentNode.children,el);el.style.transitionDelay=Math.min(i,5)*.07+'s';el.classList.add('in');io.unobserve(el)}})},{rootMargin:'0px 0px -6% 0px'});
 document.querySelectorAll('.rv').forEach(function(el){io.observe(el)});setTimeout(function(){document.querySelectorAll('.rv').forEach(function(el){el.classList.add('in')})},4000)}
+
+var red=matchMedia('(prefers-reduced-motion: reduce)').matches,fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
+var flow=document.querySelector('.flow');
+if(flow){if(document.body.classList.contains('io')){setTimeout(function(){flow.classList.add('in');setTimeout(function(){flow.classList.add('done')},1600)},150)}else flow.classList.add('in')}
+if(fine&&!red){
+document.querySelectorAll('.gl, h1 .f').forEach(function(el){el.addEventListener('pointermove',function(e){var r=el.getBoundingClientRect();el.style.setProperty('--mx',(e.clientX-r.left)+'px');el.style.setProperty('--my',(e.clientY-r.top)+'px')})});
+document.querySelectorAll('h1 .f').forEach(function(el){
+el.addEventListener('pointermove',function(e){var r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;el.style.transform='perspective(700px) rotateY('+(x*14)+'deg) rotateX('+(-y*14)+'deg) translateZ(8px)'});
+el.addEventListener('pointerleave',function(){el.style.transform=''})});
+}
+var shot=document.querySelector('.shot');
+if(shot&&!red){var tick=false;function upd(){var r=shot.getBoundingClientRect(),vh=innerHeight,p=Math.min(1,Math.max(0,(vh-r.top)/(vh*.75)));shot.style.transform='rotateX('+((1-p)*16).toFixed(2)+'deg) scale('+(.94+p*.06).toFixed(3)+')';tick=false}
+addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(upd)}},{passive:true});upd()}
+if('IntersectionObserver' in window&&!red){var kio=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;kio.unobserve(e.target);e.target.querySelectorAll('.kpi b').forEach(function(b){var t=b.textContent,n=parseInt(t.replace(/\D/g,''),10),pre=t.match(/^\D*/)[0],t0=performance.now();function f(now){var k=Math.min(1,(now-t0)/1400),v=Math.round(n*(1-Math.pow(1-k,3)));b.textContent=pre+v.toLocaleString('es-CR').replace(/[.,]/g,' ');if(k<1)requestAnimationFrame(f)}requestAnimationFrame(f)})})},{threshold:.35});kio.observe(shot)}
 })();
 </script>
 </body>

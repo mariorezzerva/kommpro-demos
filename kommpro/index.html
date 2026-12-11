@@ -202,6 +202,29 @@ h1 .l2{margin-top:.08em!important}
 .hero{perspective:1400px}
 .shot{transform-origin:50% 100%;will-change:transform}
 
+
+/* logos de integraciones */
+.trust{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:12px 16px;margin:22px auto 0;padding:12px 20px;width:max-content;max-width:100%;border-radius:18px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.trust .tl{font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.5)}
+.trust .la{height:24px;width:auto}
+.trust .lo{height:12px;width:auto;opacity:.95}
+.trust .sep{width:1px;height:22px;background:rgba(255,255,255,.16)}
+.trust .t0{display:flex;align-items:center;gap:6px;font-size:13px;color:rgba(255,255,255,.65)}
+.trust .t0 svg{width:15px;height:15px;color:var(--per)}
+.cc{display:inline-flex;align-items:center;justify-content:center;width:44px;height:28px;border-radius:6px;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.cc img{height:16px;width:auto}
+.cc img.cv{height:20px;filter:brightness(0) saturate(100%) invert(12%) sepia(56%) saturate(4200%) hue-rotate(232deg) brightness(80%)}
+.cc img.ca{height:22px;filter:brightness(0) saturate(100%) invert(39%) sepia(83%) saturate(560%) hue-rotate(176deg) brightness(92%)}
+.mlog{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin-top:18px;padding-top:16px;border-top:1px solid rgba(255,255,255,.1)}
+.mlog span{font-size:11.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.45)}
+.mlog .la{height:22px;width:auto}
+.mlog .lo{height:11px;width:auto;margin-right:4px}
+.flog{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.flog .lo{height:10px;width:auto;color:#000}
+.flog .la{height:20px;width:auto}
+.fsep{width:1px;height:16px;background:var(--line);margin:0 6px}
+footer .bot{align-items:center}
+
 /* cinta */
 .cinta{position:relative;background:var(--ink);border-top:1px solid rgba(255,255,255,.07);border-bottom:1px solid rgba(255,255,255,.07);overflow:hidden;padding:15px 0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
 .cinta .t{display:flex;width:max-content;animation:cinta 46s linear infinite}
@@ -348,6 +371,7 @@ nav,.hr .login{display:none}
 header .w{height:64px}
 .logo{font-size:24px}.hk{width:32px;height:32px;border-radius:8px}.brandh{gap:9px}.kbg{width:360px;height:360px;right:-150px;top:-20px}
 .hero{padding:52px 0 0}
+.trust{width:auto;gap:10px 8px;padding:12px 12px}.trust .la{height:19px}.trust .lo{height:10px}.cc{width:36px;height:24px}.cc img{height:13px}.cc img.cv{height:16px}.cc img.ca{height:18px}.trust .sep{display:none}.trust .tl{width:100%;text-align:center}.trust .t0{width:100%;justify-content:center}
 h1 .four{grid-template-columns:1fr 1fr;gap:8px!important}.track,.lnk{display:none}.conv{height:40px}h1 .f{flex-direction:row;justify-content:flex-start;gap:10px;padding:12px;font-size:15px;text-align:left;border-radius:14px}h1 .fi{width:38px;height:38px;border-radius:11px;flex:none}h1 .fi svg{width:19px;height:19px}h1 .l2{font-size:46px}
 .shot .win{margin-right:0}.phone{right:2px;width:232px;height:452px;transform:scale(.62);transform-origin:bottom right}.app{min-height:0}.rows .box:first-child{display:none}.kpis{grid-template-columns:1fr 1fr}
 .mos{grid-template-columns:1fr;}.mo{height:200px}
@@ -426,7 +450,7 @@ h1 .four{grid-template-columns:1fr 1fr;gap:8px!important}.track,.lnk{display:non
 <span class="l2 grad">Todo en uno.</span></h1>
 <p class="lead rv">Lo que vendés en el mostrador, en la web y por WhatsApp sale del mismo inventario, se cobra con tarjeta y se factura solo. Un panel, en la compu o en el celular.</p>
 <div class="ctas rv"><a href="#demo" class="btn btn-m">Pedí tu demo<svg class="i ar"><use href="#arrow"/></svg></a><a href="#modulos" class="btn btn-l">Ver qué incluye</a></div>
-<p class="note rv"><span><svg class="i"><use href="#check"/></svg>Sin comisión de KommPro por venta</span><span><svg class="i"><use href="#file"/></svg>Factura electrónica con Alegra</span><span><svg class="i"><use href="#card"/></svg>Cobro con tarjeta por Onvo</span></p>
+<div class="trust rv"><span class="tl">Integrado con</span><img src="/img/logos/alegra-white.svg" alt="Alegra" class="la"><span class="sep"></span><img src="/img/logos/onvo-white.svg" alt="Onvo" class="lo"><span class="sep"></span><span class="cc"><img src="/img/logos/visa.svg" alt="Visa" class="cv"></span><span class="cc"><img src="/img/logos/mastercard-color.svg" alt="Mastercard"></span><span class="cc"><img src="/img/logos/amex.svg" alt="American Express" class="ca"></span><span class="sep"></span><span class="t0"><svg class="i"><use href="#check"/></svg>Sin comisión de KommPro por venta</span></div>
 
 <div class="shot rv" aria-label="Vista del panel de KommPro" role="img">
 <div class="win">
@@ -498,8 +522,8 @@ h1 .four{grid-template-columns:1fr 1fr;gap:8px!important}.track,.lnk{display:non
 <article class="gl mod rv"><span class="num">01</span><div class="ico"><svg class="i"><use href="#globe"/></svg></div><h3 class="bg">Página web</h3><p>Tu sitio con tu dominio, rápido y bien visto en el celular. Quiénes son, qué venden, dónde están y cómo contactarlos.</p><ul><li>Tu dominio</li><li>Listo para Google</li><li>Botón de WhatsApp</li></ul></article>
 <article class="gl mod rv"><span class="num">02</span><div class="ico"><svg class="i"><use href="#store"/></svg></div><h3 class="bg">Tienda en línea</h3><p>Catálogo con fotos, precios y existencia real. El cliente compra, paga con tarjeta y elige entrega o retiro en tienda.</p><ul><li>Pago con tarjeta</li><li>Entrega o retiro</li><li>Cupones y ofertas</li></ul></article>
 <article class="gl mod rv"><span class="num">03</span><div class="ico"><svg class="i"><use href="#box"/></svg></div><h3 class="bg">Inventario</h3><p>Una sola existencia para el mostrador y la web. Lo que se vende en un lado se descuenta en el otro.</p><ul><li>Varias bodegas</li><li>Alertas de stock</li></ul></article>
-<article class="gl mod rv"><span class="num">04</span><div class="ico"><svg class="i"><use href="#file"/></svg></div><h3 class="bg">Factura electrónica</h3><p>Cada venta sale con su factura o tiquete electrónico, integrado con Alegra y enviado a Hacienda.</p><ul><li>Con Alegra</li><li>FE y tiquete</li></ul></article>
-<article class="gl mod rv"><span class="num">05</span><div class="ico"><svg class="i"><use href="#card"/></svg></div><h3 class="bg">Cobro con tarjeta</h3><p>Visa, Mastercard y Amex en la tienda y en links de pago por WhatsApp, procesados por Onvo.</p><ul><li>Links de pago</li><li>Sin comisión de KommPro</li></ul></article>
+<article class="gl mod rv"><span class="num">04</span><div class="ico"><svg class="i"><use href="#file"/></svg></div><h3 class="bg">Factura electrónica</h3><p>Cada venta sale con su factura o tiquete electrónico, integrado con Alegra y enviado a Hacienda.</p><ul><li>FE y tiquete</li><li>Enviada a Hacienda</li></ul><div class="mlog"><span>Integrado con</span><img src="/img/logos/alegra-white.svg" alt="Alegra" class="la"></div></article>
+<article class="gl mod rv"><span class="num">05</span><div class="ico"><svg class="i"><use href="#card"/></svg></div><h3 class="bg">Cobro con tarjeta</h3><p>Visa, Mastercard y Amex en la tienda y en links de pago por WhatsApp, procesados por Onvo.</p><ul><li>Links de pago</li><li>Sin comisión de KommPro</li></ul><div class="mlog"><img src="/img/logos/onvo-white.svg" alt="Onvo" class="lo"><span class="cc"><img src="/img/logos/visa.svg" alt="Visa" class="cv"></span><span class="cc"><img src="/img/logos/mastercard-color.svg" alt="Mastercard"></span><span class="cc"><img src="/img/logos/amex.svg" alt="American Express" class="ca"></span></div></article>
 </div>
 </div>
 </section>
@@ -663,7 +687,7 @@ h1 .four{grid-template-columns:1fr 1fr;gap:8px!important}.track,.lnk{display:non
 <div class="bd"><svg class="kicon" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="24" fill="#141A36"/><g fill="none" stroke="#B4C5FF" stroke-width="9" stroke-linejoin="round"><use href="#kk"/></g></svg><p><b>KommPro</b> · Página web, tienda en línea, inventario y factura electrónica. Todo en uno. Hecho en Costa Rica.</p></div>
 <div class="lk"><a href="#modulos">Qué incluye</a><a href="#ia">IA</a><a href="#precio">Precio</a><a href="#demo">Demo</a><a href="https://app.kommpro.com">Iniciar sesión</a></div>
 </div>
-<div class="bot"><span>© 2026 KommPro · Costa Rica · <a href="mailto:hola@kommpro.com">hola@kommpro.com</a></span><span class="soc"><a href="https://www.facebook.com/profile.php?id=61558454325023" aria-label="KommPro en Facebook" target="_blank" rel="noopener"><svg class="i"><use href="#fb"/></svg></a></span></div>
+<div class="bot"><span>© 2026 KommPro · Costa Rica · <a href="mailto:hola@kommpro.com">hola@kommpro.com</a></span><span class="flog"><span>Pagos procesados por</span><img src="/img/logos/onvo.svg" alt="Onvo" class="lo"><span class="fsep"></span><span>Factura electrónica con</span><img src="/img/logos/alegra.svg" alt="Alegra" class="la"></span><span class="soc"><a href="https://www.facebook.com/profile.php?id=61558454325023" aria-label="KommPro en Facebook" target="_blank" rel="noopener"><svg class="i"><use href="#fb"/></svg></a></span></div>
 </div>
 </footer>
 

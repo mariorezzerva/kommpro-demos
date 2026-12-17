@@ -363,7 +363,7 @@ const ALL=[...P,KIT];
 const ENVIO=2500,GRATIS=25000;
 const fmt=n=>'₡'+n.toLocaleString('es-CR').replace(/\s/g,'.');
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const img=id=>id==='kit'?'img/kit-v4.webp':`img/${id}-botella-v4.webp`;
+const V={cera:'v5'};const img=id=>id==='kit'?'img/kit-v5.webp':`img/${id}-botella-${V[id]||'v4'}.webp`;
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const FX=!!(window.gsap&&window.ScrollTrigger)&&!reduce;
 let lenis=null;

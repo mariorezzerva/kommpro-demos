@@ -43,6 +43,7 @@ html.cur-on #cring,html.cur-on #cdot{display:block}
 #cring.big{width:46px;height:46px;border-color:var(--gold);background:rgba(226,174,92,.12)}
 #cdot{width:5px;height:5px;background:var(--gold)}
 header{position:fixed;top:16px;left:0;right:0;z-index:50;pointer-events:none}
+header .glass{background:rgba(8,11,22,.78);border-color:rgba(255,255,255,.1);backdrop-filter:blur(22px) saturate(140%);-webkit-backdrop-filter:blur(22px) saturate(140%)}
 .bar{display:flex;align-items:center;justify-content:space-between;gap:16px}
 .bar>*{pointer-events:auto}
 .brand{display:flex;flex-direction:column;align-items:flex-end;padding:10px 16px;border-radius:16px}
@@ -258,7 +259,6 @@ input.bad{border-color:#E5655B}
 <section id="hero" data-bg="#060913">
   <div class="vbg" id="heroBg" data-yt="hero" aria-hidden="true"></div>
   <div class="veil"></div><div class="grain"></div>
-  <svg id="heroStar" data-depth="40" viewBox="32 39 1180 919" aria-hidden="true"><polygon points="400,473 100,251 62,357 362,579" fill="#E2AE5C"/><polygon points="1182,424 890,546 852,652 1144,530" fill="#C99545"/><polygon points="352,727 400,473 362,579 314,833" fill="#E2AE5C"/><polygon points="673,646 352,727 314,833 635,752" fill="#D6A050"/><polygon points="1015,822 673,646 635,752 977,928" fill="#D6A050"/></svg>
   <div class="w" id="heroIn">
     <span class="kicker"><svg viewBox="32 39 1180 919" aria-hidden="true"><polygon points="400,473 100,251 62,357 362,579" fill="#E2AE5C"/><polygon points="1182,424 890,546 852,652 1144,530" fill="#C99545"/><polygon points="352,727 400,473 362,579 314,833" fill="#E2AE5C"/><polygon points="673,646 352,727 314,833 635,752" fill="#D6A050"/><polygon points="1015,822 673,646 635,752 977,928" fill="#D6A050"/></svg>STAR CARS Detailing</span>
     <h1 class="split" id="h1">El brillo del taller, <b>en tu cochera.</b></h1>
@@ -334,7 +334,7 @@ input.bad{border-color:#E5655B}
 <script>
 {
 /* Videos de fondo (YouTube). Cambiar por los videos propios de STAR CARS cuando los tengamos. */
-const VIDEOS={hero:'1oNWvs90RFk',taller:'Op8zcr1sVd8'};
+const VIDEOS={hero:'1oNWvs90RFk',taller:'zPqmST0tmek'};
 const P=[
  {id:'shampoo',code:'SC-10',name:'Shampoo de carro',sub:'473 ml',price:6900,bg:'#0D4A52',fg:'#EFFFFF',glow:'rgba(63,201,214,.55)',big:'SHAMPOO',
   bullets:['Espuma densa','pH neutro','Sin manchas'],
@@ -369,10 +369,11 @@ const FX=!!(window.gsap&&window.ScrollTrigger)&&!reduce;
 let lenis=null;
 let cart={};try{cart=JSON.parse(localStorage.getItem('sc_cart')||'{}')}catch(e){}
 const save=()=>{try{localStorage.setItem('sc_cart',JSON.stringify(cart))}catch(e){}};
-$$('[data-yt]').forEach(el=>{const id=VIDEOS[el.dataset.yt];if(!id||reduce||/[?&]novideo/.test(location.search))return;
- const f=document.createElement('iframe');f.title='Video de fondo';f.allow='autoplay; encrypted-media';f.tabIndex=-1;
- f.src=`https://www.youtube-nocookie.com/embed/${id}?autoplay=1&mute=1&controls=0&loop=1&playlist=${id}&playsinline=1&modestbranding=1&rel=0&iv_load_policy=3&disablekb=1&fs=0`;
- f.onload=()=>setTimeout(()=>el.classList.add('on'),900);el.append(f)});
+const YTEL=$$('[data-yt]').filter(el=>VIDEOS[el.dataset.yt]&&!reduce&&!/[?&]novideo/.test(location.search));
+if(YTEL.length){window.onYouTubeIframeAPIReady=()=>YTEL.forEach(el=>{const host=document.createElement('div');el.append(host);const id=VIDEOS[el.dataset.yt];
+ new YT.Player(host,{videoId:id,host:'https://www.youtube-nocookie.com',playerVars:{autoplay:1,mute:1,controls:0,loop:1,playlist:id,playsinline:1,modestbranding:1,rel:0,iv_load_policy:3,disablekb:1,fs:0},
+  events:{onReady:e=>{e.target.mute();e.target.playVideo()},onStateChange:e=>{if(e.data===1)el.classList.add('on')},onError:()=>{el.classList.remove('on');el.innerHTML=''}}})});
+ const t=document.createElement('script');t.src='https://www.youtube.com/iframe_api';document.head.append(t)}
 $('#heroBottles').innerHTML=['shampoo','cera','llantas','vidrios'].map((id,i)=>`<div class="b b${i+1}"><img src="${img(id)}" alt=""></div>`).join('');
 const rib=['Envíos a todo Costa Rica','Retiro gratis en STAR CARS','Pago seguro con tarjeta','Envío gratis desde ₡25.000','Hecho para el sol y la lluvia de acá'];
 $('#rib').innerHTML=[...rib,...rib,...rib].map(t=>`<span>${t}</span>`).join('');
@@ -475,13 +476,11 @@ if(FX){
  gsap.from(split($('#h1')),{yPercent:90,opacity:0,rotate:6,duration:.9,ease:'power4.out',stagger:.018,delay:.2});
  gsap.from(['#heroIn .kicker','#heroIn .lead','#heroIn .cta'],{y:24,opacity:0,duration:.9,ease:'power3.out',stagger:.12,delay:.7});
  gsap.from('#heroBottles .b',{y:140,opacity:0,duration:1.4,ease:'power3.out',stagger:.12,delay:.4});
- gsap.from('#heroStar',{x:-200,y:200,opacity:0,rotate:-30,duration:1.6,ease:'power3.out',delay:.6});
- if(matchMedia('(pointer: fine)').matches){const L=$$('#hero [data-depth]').map(el=>({d:+el.dataset.depth,x:gsap.quickTo(el,'x',{duration:1.2,ease:'power3'}),y:gsap.quickTo(el,'y',{duration:1.2,ease:'power3'})}));
+  if(matchMedia('(pointer: fine)').matches){const L=$$('#hero [data-depth]').map(el=>({d:+el.dataset.depth,x:gsap.quickTo(el,'x',{duration:1.2,ease:'power3'}),y:gsap.quickTo(el,'y',{duration:1.2,ease:'power3'})}));
   $('#hero').addEventListener('pointermove',e=>{const nx=e.clientX/innerWidth-.5,ny=e.clientY/innerHeight-.5;L.forEach(l=>{l.x(-nx*l.d);l.y(-ny*l.d)})})}
  const ht={trigger:'#hero',start:'top top',end:'bottom top',scrub:true};
  gsap.to('#heroBg',{yPercent:10,scale:1.08,ease:'none',scrollTrigger:ht});
  gsap.to('#heroIn',{yPercent:-22,opacity:.2,ease:'none',scrollTrigger:ht});
- gsap.to('#heroStar',{xPercent:160,yPercent:-140,rotate:40,ease:'none',scrollTrigger:ht});
  $$('.h2.split').forEach(h=>gsap.from(split(h),{yPercent:70,opacity:0,rotate:4,duration:.7,ease:'power3.out',stagger:.014,scrollTrigger:{trigger:h,start:'top 85%'}}));
  gsap.from('.stat',{y:60,opacity:0,stagger:.1,duration:.9,ease:'power3.out',scrollTrigger:{trigger:'.stats',start:'top 90%'}});
  $$('[data-count]').forEach(el=>{const n=+el.dataset.count,u=el.dataset.u||'',o={v:0};gsap.to(o,{v:n,duration:1.6,ease:'power2.out',scrollTrigger:{trigger:el,start:'top 92%'},onUpdate:()=>el.textContent=Math.round(o.v)+u})});

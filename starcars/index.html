@@ -77,10 +77,10 @@ header .glass{background:rgba(8,11,22,.78);border-color:rgba(255,255,255,.1);bac
 #heroBottles{position:absolute;right:3%;bottom:4%;height:min(42vh,400px);z-index:2;display:flex;align-items:flex-end;justify-content:center}
 #heroBottles .b{flex:none;position:relative;display:flex;align-items:flex-end}
 #heroBottles img{height:100%;width:auto;filter:drop-shadow(0 30px 40px rgba(0,0,0,.6))}
-#heroBottles .b1{height:76%;margin-right:-2%;z-index:4}
-#heroBottles .b2{height:100%;margin-right:-4%;z-index:3}
-#heroBottles .b3{height:100%;margin-right:-4%;z-index:2}
-#heroBottles .b4{height:100%;z-index:1}
+#heroBottles .b1{height:100%;margin-right:-2%;z-index:4}
+#heroBottles .b2{height:80%;margin-right:-4%;z-index:3}
+#heroBottles .b3{height:80%;margin-right:-4%;z-index:2}
+#heroBottles .b4{height:80%;z-index:1}
 #heroStar{position:absolute;right:31%;top:13%;width:min(18vw,240px);z-index:1;opacity:.9}
 .ribbon{border-block:1px solid var(--line);background:#0A1024;overflow:hidden;white-space:nowrap;position:relative;z-index:2}
 .ribbon .t{display:inline-flex;gap:56px;padding:18px 0;animation:mq 42s linear infinite;font-style:italic;font-weight:700;font-size:19px;letter-spacing:.04em;color:#D0D6E8}
@@ -287,7 +287,7 @@ input.bad{border-color:#E5655B}
     <p class="sub" style="margin-top:22px">Antes de que un carro salga de STAR CARS pasa por el mismo lavado, la misma cera y el mismo detalle en llantas y vidrios. Esta línea es eso, para que el brillo dure en tu casa.</p>
     <div class="stats">
       <div class="stat glass"><b data-count="4">4</b><span>productos en la línea base</span></div>
-      <div class="stat glass"><b data-count="473" data-u=" ml">473 ml</b><span>en cada botella</span></div>
+      <div class="stat glass"><b data-count="473" data-u=" ml">473 ml</b><span>por botella con atomizador</span></div>
       <div class="stat glass"><b data-count="7" data-u=" pH">7 pH</b><span>neutro, cuida la pintura</span></div>
       <div class="stat glass"><b data-count="4" data-u=" pasos">4 pasos</b><span>para dejarlo de agencia</span></div>
     </div>
@@ -338,11 +338,11 @@ input.bad{border-color:#E5655B}
 /* Videos de fondo (YouTube). Cambiar por los videos propios de STAR CARS cuando los tengamos. */
 const VIDEOS={hero:'1oNWvs90RFk',taller:'zPqmST0tmek'};
 const P=[
- {id:'shampoo',code:'SC-10',name:'Shampoo de carro',sub:'473 ml',price:6900,bg:'#0D4A52',fg:'#EFFFFF',glow:'rgba(63,201,214,.55)',big:'SHAMPOO',
+ {id:'shampoo',code:'SC-10',name:'Shampoo de carro',sub:'1 galón (3,78 L)',price:6900,bg:'#0D4A52',fg:'#EFFFFF',glow:'rgba(63,201,214,.55)',big:'SHAMPOO',
   bullets:['Espuma densa','pH neutro','Sin manchas'],
   desc:'Levanta el polvo y la grasa del camino sin quitarle la cera al carro. Hace mucha espuma con poquito producto y se enjuaga fácil, aun con agua dura.',
   use:['Mezclá 30 ml en un balde de 10 litros de agua.','Lavá de arriba hacia abajo con guante de microfibra.','Enjuagá panel por panel, antes de que se seque.','Secá con una toalla de microfibra grande.'],
-  spec:['473 ml','pH neutro','Seguro con cera y cerámico']},
+  spec:['1 galón (3,78 L)','pH neutro','Seguro con cera y cerámico']},
  {id:'cera',code:'SC-20',name:'Cera líquida',sub:'473 ml',price:9900,bg:'#B9811F',fg:'#1A0F02',glow:'rgba(255,226,150,.7)',big:'CERA',
   bullets:['Brillo espejo','Un solo paso','Protege del sol'],
   desc:'Brillo profundo y una capa que hace que el agua resbale. Se aplica y se retira fácil, sin dejar residuo blanco en plásticos ni hules.',
@@ -365,7 +365,7 @@ const ALL=[...P,KIT];
 const ENVIO=2500,GRATIS=25000;
 const fmt=n=>'₡'+n.toLocaleString('es-CR').replace(/\s/g,'.');
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const img=id=>id==='kit'?'img/kit-v13.webp':`img/${id}-botella-v13.webp`;
+const img=id=>id==='kit'?'img/kit-v14.webp':`img/${id}-botella-v14.webp`;
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const FX=!!(window.gsap&&window.ScrollTrigger)&&!reduce;
 let lenis=null;

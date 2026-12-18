@@ -61,6 +61,8 @@ header .glass{background:rgba(8,11,22,.78);border-color:rgba(255,255,255,.1);bac
 .vbg{position:absolute;inset:0;overflow:hidden;pointer-events:none}
 .vbg iframe{position:absolute;top:50%;left:50%;width:max(100vw,177.78vh);height:max(56.25vw,100vh);translate:-50% -50%;border:0;opacity:0;transition:opacity 1.2s}
 .vbg.on iframe{opacity:1}
+.vbg video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.2s}
+.vbg.on video{opacity:1}
 .veil{position:absolute;inset:0;background:linear-gradient(90deg,rgba(6,9,19,.92) 0%,rgba(6,9,19,.7) 38%,rgba(6,9,19,.25) 70%,rgba(6,9,19,.55) 100%),linear-gradient(0deg,rgba(6,9,19,1) 0%,rgba(6,9,19,0) 28%)}
 .grain{position:absolute;inset:-50%;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E");opacity:.07;pointer-events:none;mix-blend-mode:overlay}
 #heroIn{position:relative;z-index:3;height:100%;display:flex;flex-direction:column;justify-content:center;padding-top:60px}
@@ -369,11 +371,10 @@ const FX=!!(window.gsap&&window.ScrollTrigger)&&!reduce;
 let lenis=null;
 let cart={};try{cart=JSON.parse(localStorage.getItem('sc_cart')||'{}')}catch(e){}
 const save=()=>{try{localStorage.setItem('sc_cart',JSON.stringify(cart))}catch(e){}};
-const YTEL=$$('[data-yt]').filter(el=>VIDEOS[el.dataset.yt]&&!reduce&&!/[?&]novideo/.test(location.search));
-if(YTEL.length){window.onYouTubeIframeAPIReady=()=>YTEL.forEach(el=>{const host=document.createElement('div');el.append(host);const id=VIDEOS[el.dataset.yt];
- new YT.Player(host,{videoId:id,host:'https://www.youtube-nocookie.com',playerVars:{autoplay:1,mute:1,controls:0,loop:1,playlist:id,playsinline:1,modestbranding:1,rel:0,iv_load_policy:3,disablekb:1,fs:0},
-  events:{onReady:e=>{e.target.mute();e.target.playVideo()},onStateChange:e=>{if(e.data===1)el.classList.add('on')},onError:()=>{el.classList.remove('on');el.innerHTML=''}}})});
- const t=document.createElement('script');t.src='https://www.youtube.com/iframe_api';document.head.append(t)}
+const VID={hero:'vid/starcars-santafe',taller:'vid/vgv-u70pro'};
+$$('[data-yt]').forEach(el=>{const k=VID[el.dataset.yt];if(!k||reduce||/[?&]novideo/.test(location.search))return;
+ const v=document.createElement('video');v.muted=true;v.loop=true;v.autoplay=true;v.playsInline=true;v.setAttribute('playsinline','');v.preload='auto';v.poster=k+'.jpg';v.src=k+'.mp4';
+ v.addEventListener('playing',()=>el.classList.add('on'));v.addEventListener('error',()=>{el.classList.remove('on');v.remove()});el.append(v);v.play().catch(()=>{})});
 $('#heroBottles').innerHTML=['shampoo','cera','llantas','vidrios'].map((id,i)=>`<div class="b b${i+1}"><img src="${img(id)}" alt=""></div>`).join('');
 const rib=['Envíos a todo Costa Rica','Retiro gratis en STAR CARS','Pago seguro con tarjeta','Envío gratis desde ₡25.000','Hecho para el sol y la lluvia de acá'];
 $('#rib').innerHTML=[...rib,...rib,...rib].map(t=>`<span>${t}</span>`).join('');

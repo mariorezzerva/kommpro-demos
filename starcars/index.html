@@ -75,7 +75,7 @@ header .glass{background:rgba(8,11,22,.78);border-color:rgba(255,255,255,.1);bac
 #heroBottles{position:absolute;right:3%;bottom:4%;height:min(42vh,400px);z-index:2;display:flex;align-items:flex-end;justify-content:center}
 #heroBottles .b{flex:none;position:relative;display:flex;align-items:flex-end}
 #heroBottles img{height:100%;width:auto;filter:drop-shadow(0 30px 40px rgba(0,0,0,.6))}
-#heroBottles .b1{height:86%;margin-right:-3%;z-index:4}
+#heroBottles .b1{height:72%;margin-right:-2%;z-index:4}
 #heroBottles .b2{height:100%;margin-right:-4%;z-index:3}
 #heroBottles .b3{height:100%;margin-right:-4%;z-index:2}
 #heroBottles .b4{height:100%;z-index:1}
@@ -363,7 +363,7 @@ const ALL=[...P,KIT];
 const ENVIO=2500,GRATIS=25000;
 const fmt=n=>'₡'+n.toLocaleString('es-CR').replace(/\s/g,'.');
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const img=id=>id==='kit'?'img/kit-v9.webp':`img/${id}-botella-v9.webp`;
+const img=id=>id==='kit'?'img/kit-v11.webp':`img/${id}-botella-v11.webp`;
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const FX=!!(window.gsap&&window.ScrollTrigger)&&!reduce;
 let lenis=null;

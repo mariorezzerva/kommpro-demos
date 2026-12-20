@@ -107,7 +107,19 @@ section{position:relative;padding:130px 0}
 .card .car{position:relative;max-height:86%;max-width:86%;width:auto;height:auto;filter:drop-shadow(0 40px 50px rgba(0,0,0,.5));cursor:pointer}
 .card .floor{position:absolute;left:10%;right:10%;bottom:7%;height:1px;background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--fg) 30%,transparent),transparent)}
 #taller{padding:0;height:100vh;min-height:640px;overflow:hidden;display:flex;align-items:center}
-#taller .veil{background:linear-gradient(0deg,rgba(6,9,19,.95),rgba(6,9,19,.35) 50%,rgba(6,9,19,.85))}
+#taller .veil{background:linear-gradient(90deg,rgba(6,9,19,.96) 0,rgba(6,9,19,.82) 38%,rgba(6,9,19,0) 66%,rgba(6,9,19,.2)),linear-gradient(0deg,rgba(6,9,19,.9),transparent 40%)}
+#tallerBg{background:radial-gradient(120% 90% at 78% 40%,#16213a 0,#060913 60%)}
+#tallerBg .px{position:absolute;will-change:transform}
+.px-glow{right:-10%;top:5%;width:70vw;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(226,174,92,.28),transparent 62%);filter:blur(20px)}
+.px-star{right:-4%;top:-2%;width:min(70vw,1000px);opacity:.24}
+.px-word{left:0;bottom:30%;white-space:nowrap;font-size:clamp(90px,13vw,230px);font-style:italic;font-weight:900;line-height:1;color:transparent;-webkit-text-stroke:1.5px rgba(226,174,92,.22)}
+.px-line{left:48%;right:0;top:66%;height:1px;background:linear-gradient(90deg,transparent,rgba(226,174,92,.6),transparent)}
+.pb{height:min(36vh,360px);filter:drop-shadow(0 30px 30px rgba(0,0,0,.6))}
+.pb1{right:24%;top:16vh;height:min(46vh,460px)}
+.pb2{right:16%;top:26vh}
+.pb3{right:8.5%;top:22vh}
+.pb4{right:1%;top:28vh}
+@media(max-width:900px){.pb{display:none}.px-star{width:120vw;right:-30%;top:10%}.px-word{bottom:40%}}
 #taller .in{position:relative;z-index:2;width:100%}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:60px}
 .stat{padding:26px 24px;border-radius:24px}
@@ -279,7 +291,16 @@ input.bad{border-color:#E5655B}
   </div>
 </section>
 <section id="taller" data-bg="#060913">
-  <div class="vbg" id="tallerBg" data-yt="taller" aria-hidden="true"></div>
+  <div class="vbg" id="tallerBg" aria-hidden="true">
+    <div class="px px-glow" data-sp="-6"></div>
+    <img class="px px-star" data-sp="-14" src="img/simbolo.svg" alt="">
+    <div class="px px-word" data-sp="10" data-sx="-18">VGV · SINOTRUK · STAR CARS ·</div>
+    <div class="px px-line" data-sp="-4"></div>
+    <img class="px pb pb1" data-sp="-26" src="img/shampoo-botella-v16.webp" alt="">
+    <img class="px pb pb2" data-sp="-40" src="img/cera-botella-v16.webp" alt="">
+    <img class="px pb pb3" data-sp="-18" src="img/llantas-botella-v16.webp" alt="">
+    <img class="px pb pb4" data-sp="-34" src="img/vidrios-botella-v16.webp" alt="">
+  </div>
   <div class="veil"></div><div class="grain"></div>
   <div class="w in">
     <span class="kicker">El taller</span>
@@ -371,7 +392,7 @@ const FX=!!(window.gsap&&window.ScrollTrigger)&&!reduce;
 let lenis=null;
 let cart={};try{cart=JSON.parse(localStorage.getItem('sc_cart')||'{}')}catch(e){}
 const save=()=>{try{localStorage.setItem('sc_cart',JSON.stringify(cart))}catch(e){}};
-const VID={hero:'vid/starcars-santafe',taller:'vid/vgv-u70pro'};
+const VID={hero:'vid/starcars-santafe',taller:'vid/vgv-u70pro2'};
 $$('[data-yt]').forEach(el=>{const k=VID[el.dataset.yt];if(!k||reduce||/[?&]novideo/.test(location.search))return;
  const v=document.createElement('video');v.muted=true;v.loop=true;v.autoplay=true;v.playsInline=true;v.setAttribute('playsinline','');v.preload='auto';v.poster=k+'.jpg';v.src=k+'.mp4';
  v.addEventListener('playing',()=>el.classList.add('on'));v.addEventListener('error',()=>{el.classList.remove('on');v.remove()});el.append(v);v.play().catch(()=>{})});
@@ -485,7 +506,7 @@ if(FX){
  $$('.h2.split').forEach(h=>gsap.from(split(h),{yPercent:70,opacity:0,rotate:4,duration:.7,ease:'power3.out',stagger:.014,scrollTrigger:{trigger:h,start:'top 85%'}}));
  gsap.from('.stat',{y:60,opacity:0,stagger:.1,duration:.9,ease:'power3.out',scrollTrigger:{trigger:'.stats',start:'top 90%'}});
  $$('[data-count]').forEach(el=>{const n=+el.dataset.count,u=el.dataset.u||'',o={v:0};gsap.to(o,{v:n,duration:1.6,ease:'power2.out',scrollTrigger:{trigger:el,start:'top 92%'},onUpdate:()=>el.textContent=Math.round(o.v)+u})});
- gsap.fromTo('#tallerBg',{scale:1.15},{scale:1,ease:'none',scrollTrigger:{trigger:'#taller',start:'top bottom',end:'bottom top',scrub:true}});
+ gsap.utils.toArray('#tallerBg .px').forEach(el=>{const sp=+el.dataset.sp||0,sx=+el.dataset.sx||0;gsap.fromTo(el,{yPercent:-sp,xPercent:-sx},{yPercent:sp,xPercent:sx,ease:'none',scrollTrigger:{trigger:'#taller',start:'top bottom',end:'bottom top',scrub:true}})});
  const mm=gsap.matchMedia();
  mm.add('(min-width: 981px)',()=>{
   const cards=$$('.card');cards.forEach((c,i)=>{
